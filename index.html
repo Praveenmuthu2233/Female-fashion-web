@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Archana | Female Fashion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <h1>Female Fashion</h1>
+  <ul>
+    <li onclick="loadAndScroll('sarees')">Sarees</li>
+    <li onclick="loadAndScroll('kurtis')">Kurtis</li>
+    <li onclick="loadAndScroll('tops')">Tops</li>
+    <li onclick="loadAndScroll('night')">Night Wear</li>
+
+    <li id="loginBtn">
+      <button onclick="openUserModal()">Login</button>
+    </li>
+
+    <li id="profileArea" class="hidden">
+      <div class="profile-icon" onclick="toggleProfileMenu()">👤</div>
+      <div id="profileMenu" class="profile-menu hidden">
+        <p id="profileName"></p>
+        <p id="profileEmail"></p>
+        <hr>
+        <a href="profile.html">My Profile</a>
+        <a href="cart.html">My Cart</a>
+        <a href="orders.html">Order History</a>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h2>Redefining Women’s Fashion</h2>
+  <p>Luxury • Comfort • Confidence</p>
+</section>
+
+<section class="preview">
+  <div class="tile">
+    <h3>Sarees</h3>
+    <button onclick="loadAndScroll('sarees')">Explore</button>
+  </div>
+  <div class="tile">
+    <h3>Kurtis</h3>
+    <button onclick="loadAndScroll('kurtis')">Explore</button>
+  </div>
+  <div class="tile">
+    <h3>Western Tops</h3>
+    <button onclick="loadAndScroll('tops')">Explore</button>
+  </div>
+  <div class="tile">
+    <h3>Night Wear</h3>
+    <button onclick="loadAndScroll('night')">Explore</button>
+  </div>
+</section>
+
+<section class="why-us">
+  <h2>Why Choose Us</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <h3>Premium Quality</h3>
+      <p>High-quality fabrics and elegant designs.</p>
+    </div>
+    <div class="why-card">
+      <h3>Affordable Luxury</h3>
+      <p>Luxury fashion at budget-friendly prices.</p>
+    </div>
+    <div class="why-card">
+      <h3>Latest Trends</h3>
+      <p>Inspired by modern fashion trends.</p>
+    </div>
+    <div class="why-card">
+      <h3>Trusted Brand</h3>
+      <p>Loved by thousands of happy customers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hero small-hero">
+  <h2>Our Collections</h2>
+  <p>Curated styles for every woman</p>
+</section>
+
+<section class="filter-bar">
+  <button onclick="loadCollection('all')">All</button>
+  <button onclick="loadCollection('sarees')">Sarees</button>
+  <button onclick="loadCollection('kurtis')">Kurtis</button>
+  <button onclick="loadCollection('tops')">Western Tops</button>
+  <button onclick="loadCollection('night')">Night Wear</button>
+</section>
+
+<section class="products">
+  <div id="collectionGrid" class="product-grid"></div>
+</section>
+<section class="about">
+  <h2>About Us</h2>
+  <p>
+    Archana Female Fashion brings you timeless elegance blended with modern
+    trends. We believe every woman deserves confidence, comfort, and style
+    in every outfit she wears.
+  </p>
+</section>
+
+<section class="contact">
+  <h2>Contact Us</h2>
+  <p>We are always here to help you</p>
+  <div class="contact-details">
+    <p><strong>Email:</strong> support@archanafashion.com</p>
+    <p><strong>Phone:</strong> +91 98765 43210</p>
+    <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h3>Archana Fashion</h3>
+      <p>Luxury women’s fashion designed with elegance.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">Collections</a>
+      <a href="cart.html">Cart</a>
+      <a href="orders.html">Orders</a>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 Archana Female Fashion. All rights reserved.</p>
+</footer>
+
+<div id="userModal" class="modal">
+  <form class="modal-box" id="userLoginForm">
+    <h3>User Login</h3>
+    <input id="uemail" placeholder="Email" required>
+    <input id="upass" type="password" placeholder="Password" required>
+    <button>Login</button>
+    <span onclick="closeModal()">Close</span>
+  </form>
+</div>
+
+<div id="cartPopup" class="cart-popup">
+  <div class="cart-popup-card">
+    <h3>Your Cart</h3>
+    <div id="popupCartList" class="popup-cart-list"></div>
+    <div class="popup-actions">
+      <a href="cart.html">View Cart</a>
+      <button onclick="closeCartPopup()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<div id="adminModal" class="modal">
+  <form class="modal-box" id="adminLoginForm">
+    <h3>Admin Login</h3>
+    <input id="aemail" placeholder="Admin Email" required>
+    <input id="apass" type="password" placeholder="Password" required>
+    <button>Login</button>
+    <span onclick="closeModal()">Close</span>
+  </form>
+</div>
+
+<script src="./config.js"></script>
+<script src="./script.js"></script>
+
+</body>
+</html>

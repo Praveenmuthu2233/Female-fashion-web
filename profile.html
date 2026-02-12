@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <h1>My Profile</h1>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<section class="buy">
+  <div id="profileBox"></div>
+</section>
+
+<script>
+const token = localStorage.getItem("token");
+if (!token) location.href = "index.html";
+
+fetch("http://localhost:5000/api/auth/profile", {
+  headers: {
+    Authorization: "Bearer " + token
+  }
+})
+.then(res => res.json())
+.then(user => {
+  console.log(user)
+  profileBox.innerHTML = `
+    <h3>Name: ${user.name}</h3>
+    <p>Email: ${user.email}</p>
+  `;
+});
+
+function logout() {
+  localStorage.clear();
+  location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

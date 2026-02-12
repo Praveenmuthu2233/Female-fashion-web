@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Create Account</title><link rel="stylesheet" href="style.css"></head>
+<body>
+
+<section class="section">
+<h2>Create Account</h2>
+<form onsubmit="register(event)">
+  <input id="email" placeholder="Email" required>
+  <input id="pass" type="password" placeholder="Password" required>
+  <button>Create</button>
+</form>
+<p id="msg" class="success"></p>
+</section>
+
+<script>
+function register(e){
+  e.preventDefault();
+  localStorage.setItem("user",
+    JSON.stringify({
+      email:email.value,
+      pass:pass.value
+    })
+  );
+  msg.innerText="Account created successfully!";
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>

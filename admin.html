@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <h1>Admin Panel</h1>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<section class="products">
+  <form id="addProduct">
+    <input id="name" placeholder="Product Name" required>
+    <input id="price" placeholder="Price" required>
+    <input id="category" placeholder="Category" required>
+    <input id="image" placeholder="Image path (images/x.jpg)" required>
+    <button>Add Product</button>
+  </form>
+
+  <div id="plist" class="product-grid"></div>
+</section>
+
+<script>
+const token = localStorage.getItem("adminToken");
+if (!token) location.href = "index.html";
+
+function logout() {
+  localStorage.clear();
+  location.href = "index.html";
+}
+
+function load() {
+  fetch("http://localhost:5000/api/products")
+    .then(r => r.json())
+    .then(d => {
+      plist.innerHTML = "";
+      d.forEach(p => {
+        plist.innerHTML += `
+          <div class="product">
+            <img src="${p.image}">
+            <div class="product-content">
+              <h3>${p.name}</h3>
+              <p>₹${p.price}</p>
+              <button onclick="del(${p.id})">Delete</button>
+            </div>
+          </div>`;
+      });
+    });
+}
+
+addProduct.onsubmit = e => {
+  e.preventDefault();
+  fetch("http://localhost:5000/api/products", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token
+    },
+    body: JSON.stringify({
+      name: name.value,
+      price: price.value,
+      category: category.value,
+      image: image.value
+    })
+  }).then(() => {
+    addProduct.reset();
+    load();
+  });
+};
+
+function del(id) {
+  fetch("http://localhost:5000/api/products/" + id, {
+    method: "DELETE",
+    headers: { Authorization: "Bearer " + token }
+  }).then(load);
+}
+
+load();
+</script>
+
+</body>
+</html>

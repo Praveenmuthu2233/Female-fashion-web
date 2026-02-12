@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Orders</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <h1>Order History</h1>
+  <button onclick="goHome()">Home</button>
+</nav>
+
+<section class="products">
+  <div id="orderList"></div>
+</section>
+
+<script>
+const token = localStorage.getItem("token");
+if (!token) location.href = "index.html";
+
+function goHome() {
+  location.href = "index.html";
+}
+
+fetch("http://localhost:5000/api/orders/history", {
+  headers: { Authorization: "Bearer " + token }
+})
+.then(r => r.json())
+.then(d => {
+  orderList.innerHTML = "";
+  d.forEach(o => {
+    orderList.innerHTML += `
+      <div class="product">
+        <div class="product-content">
+          <h3>Order #${o.id}</h3>
+          <p>Total: ₹${o.total}</p>
+          <small>${o.created_at}</small>
+        </div>
+      </div>`;
+  });
+});
+</script>
+
+</body>
+</html>

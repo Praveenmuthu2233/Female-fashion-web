@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <h1>Élégance</h1>
+</nav>
+
+<section class="buy">
+  <form id="signupForm">
+    <h2>Create Account</h2>
+    <input id="name" placeholder="Full Name" required>
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button>Create Account</button>
+    <p id="msg" class="success"></p>
+  </form>
+</section>
+
+<script>
+signupForm.onsubmit = async e => {
+  e.preventDefault();
+
+  const res = await fetch("http://localhost:5000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: name.value,
+      email: email.value,
+      password: password.value
+    })
+  });
+
+  const data = await res.json();
+  msg.innerText = data.message;
+
+  if (res.ok) {
+    setTimeout(() => location.href = "index.html", 1500);
+  }
+};
+</script>
+
+</body>
+</html>

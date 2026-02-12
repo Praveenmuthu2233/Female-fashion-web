@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login | Élégance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="buy">
+  <h2>Admin Login</h2>
+
+  <form id="adminLoginForm">
+    <input id="email" placeholder="Admin Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button>Login</button>
+  </form>
+</section>
+
+<script>
+document.getElementById("adminLoginForm").onsubmit = async e => {
+  e.preventDefault();
+
+  const res = await fetch("http://localhost:5000/api/auth/admin/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: email.value,
+      password: password.value
+    })
+  });
+
+  const data = await res.json();
+
+  if (res.ok) {
+    localStorage.setItem("adminToken", data.token);
+    localStorage.setItem("adminName", data.adminName);
+    window.location.href = "admin.html";
+  } else {
+    alert(data.message);
+  }
+};
+</script>
+
+</body>
+</html>
